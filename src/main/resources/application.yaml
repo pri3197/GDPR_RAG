@@ -1,0 +1,26 @@
+spring:
+    application:
+        name:GDPR_RAG
+    ai:
+        ollama:
+            base-url : http://localhost:11434
+            chat:
+                options.model : llama3.2
+            embedding:
+                options:
+                    model:  mxbai-embed-large # if you pulled it
+        vectorstore:
+            pgvector:
+                index-type: HNSW
+                distance-type: COSINE_DISTANCE
+                dimensions: 1024
+                max-document-batch-size: 10000 # Optional: Maximum number of documents per batch
+    datasource:
+        url: jdbc:postgresql://localhost:5432/postgres
+        username: postgres
+        password: password
+    sql:
+        init:
+            mode: always
+
+
